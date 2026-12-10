@@ -14,6 +14,8 @@
 - permitir atualizar os dados de um chamado.
 - permitir pesquisar chamados cadastrados pelo ID do chamado e ID Sefit do equipamento.
 - permitir paginar chamados cadastrados.
+- permitir encaminhar informações de chamado aberto para o e-mail via Outlook na web.
+- permitir encaminhar informações de chamado finalizado para o e-mail via Outlook na web.
 
 #### campos de chamados
 
