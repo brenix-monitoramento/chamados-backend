@@ -25,9 +25,10 @@ public record OpenTicketOutputDTO(
         UUID openedById,
         String openedByName,
         UUID finishedById,
-        String finishedByName
+        String finishedByName,
+        String emailUrl
 ) {
-    public OpenTicketOutputDTO(OpenTicket openTicket){
+    public OpenTicketOutputDTO(OpenTicket openTicket, String emailUrl){
         this(
                 openTicket.getId(),
                 openTicket.getIdChamado(),
@@ -45,7 +46,8 @@ public record OpenTicketOutputDTO(
                 openTicket.getOpenedBy().getId(),
                 openTicket.getOpenedBy().getName(),
                 openTicket.getFinishedBy() != null ? openTicket.getFinishedBy().getId() : null,
-                openTicket.getFinishedBy() != null ? openTicket.getFinishedBy().getName() : null
+                openTicket.getFinishedBy() != null ? openTicket.getFinishedBy().getName() : null,
+                emailUrl
         );
     }
 }

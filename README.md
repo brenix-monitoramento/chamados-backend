@@ -33,6 +33,8 @@ Repositório back-end do projeto de chamados.
 
 ## [Repositório front-end](https://github.com/BrenoDev00/chamados-frontend)
 
+## URl para acessar a documentação Swagger do back-end durante desenvolvimento: http://localhost:8080/swagger-ui/index.html
+
 ## Como executar a aplicação full stack
 
 - É necessário incluir um arquivo [docker-compose.yaml](./docs/infra/docker-compose.txt) (infra) e um

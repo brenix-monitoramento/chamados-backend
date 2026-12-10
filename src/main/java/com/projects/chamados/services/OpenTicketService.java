@@ -11,7 +11,6 @@ import com.projects.chamados.models.OpenTicket;
 import com.projects.chamados.repositories.OpenTicketRepository;
 import com.projects.chamados.utils.Constants;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
@@ -27,6 +26,8 @@ public class OpenTicketService {
     private EquipmentService equipmentService;
     @Autowired
     private TechnicianService technicianService;
+    @Autowired
+    private EmailUrlBuilderService emailUrlBuilderService;
 
     private OpenTicket findIfExists(UUID openTicketId) {
         return this.openTicketRepository.findById(openTicketId).orElseThrow(() -> new NotFoundException(Constants.OPEN_TICKET_NOT_FOUND));
@@ -50,7 +51,11 @@ public class OpenTicketService {
     public OpenTicketListOutputDTO listAllBySearch(String searchTerm, Pageable pageable) {
         var openTicketList = this.openTicketRepository
                 .findByIdChamadoContainingIgnoreCaseOrEquipment_IdSefitContainingIgnoreCaseOrderByIdChamadoDesc(searchTerm, searchTerm, pageable)
-                .map(openTicket -> new OpenTicketOutputDTO(openTicket));
+                .map(openTicket -> {
+                        String emailUrl = this.emailUrlBuilderService.buildUrl(openTicket, openTicket.getEquipment());
+                       return new OpenTicketOutputDTO(openTicket, emailUrl);
+                }
+                );
 
         return new OpenTicketListOutputDTO(openTicketList);
     }
@@ -78,7 +83,9 @@ public class OpenTicketService {
 
         this.openTicketRepository.save(createdOpenTicket);
 
-        return new OpenTicketOutputDTO(createdOpenTicket);
+        String emailUrl = this.emailUrlBuilderService.buildUrl(createdOpenTicket, createdOpenTicket.getEquipment());
+
+        return new OpenTicketOutputDTO(createdOpenTicket, emailUrl);
     }
 
     public OpenTicketOutputDTO updateById(UUID openTicketId, OpenTicketInputDTO openTicket) {
@@ -114,7 +121,9 @@ public class OpenTicketService {
 
         this.openTicketRepository.save(updatedOpenTicket);
 
-        return new OpenTicketOutputDTO(updatedOpenTicket);
+        String emailUrl = this.emailUrlBuilderService.buildUrl(updatedOpenTicket, updatedOpenTicket.getEquipment());
+
+        return new OpenTicketOutputDTO(updatedOpenTicket, emailUrl);
     }
 
     public void deleteById(UUID openTicketId) {
